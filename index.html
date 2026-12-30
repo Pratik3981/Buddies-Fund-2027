@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buddies Group Fund • 2027–28 Cycle</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Marathi rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#065f46',
+            emeraldDark: '#044e3a',
+            amberWarm: '#d97706',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 max-w-[90vw]">
+    <svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-text">Message copied!</span>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-white flex items-center justify-center font-extrabold text-base shadow-sm">
+          BF
+        </div>
+        <div>
+          <span class="block font-bold text-slate-900 text-sm sm:text-base leading-tight" data-i18n="navTitle">Buddies Group Fund</span>
+          <span class="block text-[11px] font-medium text-emerald-700" data-i18n="navSub">2027–28 Cycle</span>
+        </div>
+      </div>
+
+      <!-- Language Toggle Pill -->
+      <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Selector">
+        <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emeraldDeep text-white shadow-sm">
+          English
+        </button>
+        <button id="btn-mr" onclick="setLanguage('mr')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+          मराठी
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-2xl mx-auto px-4 pt-5 pb-14 space-y-8">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emeraldDeep via-emerald-800 to-emerald-950 text-white p-6 sm:p-8 shadow-lg">
+      <!-- Subtle Decorative Circles -->
+      <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-amberWarm/20 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-4">
+        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span data-i18n="heroBadge">15 Jan 2027 to 15 Jan 2028 • 12 Months</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight" data-i18n="heroTitle">
+          Buddies Group Fund
+        </h1>
+
+        <p class="text-emerald-100 text-base sm:text-lg font-medium" data-i18n="heroTagline">
+          Save Monthly • Borrow Easily • Earn Together
+        </p>
+
+        <p class="text-emerald-100/90 text-sm leading-relaxed max-w-xl" data-i18n="heroDesc">
+          A trusted, transparent group savings and quick-loan pool. Contribute a fixed amount every month, access emergency loans when needed, and share the earned interest profit at year-end.
+        </p>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="#estimator" class="inline-flex items-center justify-center gap-2 bg-amberWarm hover:bg-amber-600 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-md transition active:scale-[0.98]" data-i18n="heroCtaCalc">
+            Calculate Your Returns
+          </a>
+          <a href="#join" class="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-sm px-5 py-3 rounded-xl transition active:scale-[0.98]" data-i18n="heroCtaJoin">
+            Join 2027–28 Cycle
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: How It Works in 4 Easy Steps -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900" data-i18n="stepsHeading">How It Works in 4 Easy Steps</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="stepsSub">Simple, transparent process from start to payout</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Step 1 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emeraldDeep font-bold text-sm flex items-center justify-center border border-emerald-200">1</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amberWarm bg-amber-50 px-2.5 py-1 rounded-lg" data-i18n="step1Badge">Min ₹500/mo</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5" data-i18n="step1Title">Choose Your Monthly Share</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step1Desc">
+            Start from ₹500/month (or multiples like ₹1,000, ₹2,000, ₹5,000). Your chosen share stays fixed for all 12 months (Jan 2027 – Dec 2027).
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emeraldDeep font-bold text-sm flex items-center justify-center border border-emerald-200">2</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep bg-emerald-50 px-2.5 py-1 rounded-lg" data-i18n="step2Badge">15th Every Month</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5" data-i18n="step2Title">Pay by the 15th</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step2Desc">
+            Transfer your monthly share on or before the 15th of each month and share the payment confirmation screenshot in our WhatsApp group.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emeraldDeep font-bold text-sm flex items-center justify-center border border-emerald-200">3</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-amberWarm bg-amber-50 px-2.5 py-1 rounded-lg" data-i18n="step3Badge">Up to 12× Share</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5" data-i18n="step3Title">Access Instant Loans</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step3Desc">
+            Borrow up to 12× your monthly share (First-Come, First-Served, subject to timely payment record & admin approval) at a flat 5% monthly interest (15th-to-15th cycle).
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emeraldDeep font-bold text-sm flex items-center justify-center border border-emerald-200">4</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep bg-emerald-50 px-2.5 py-1 rounded-lg" data-i18n="step4Badge">15 Jan 2028</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5" data-i18n="step4Title">Get Principal + Profit</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step4Desc">
+            On 15 Jan 2028, receive your full 12-month principal back plus your share-based profit from the collected loan interest (after a 1% admin fee).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Savings & Loan Estimator -->
+    <section id="estimator" class="scroll-mt-20 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amberWarm" data-i18n="calcTag">Interactive Calculator</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5" data-i18n="calcHeading">Savings & Loan Estimator</h2>
+        </div>
+        <div class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-auto" data-i18n="calcMultiples">
+          Multiples of ₹500
+        </div>
+      </div>
+
+      <!-- Preset Quick Buttons -->
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="calcPresetLabel">Quick Select Monthly Share</label>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="updateShare(500)" data-preset="500" class="preset-btn py-2.5 px-2 rounded-xl text-sm font-bold border transition bg-emeraldDeep text-white border-emeraldDeep shadow-sm">
+            ₹500
+          </button>
+          <button type="button" onclick="updateShare(1000)" data-preset="1000" class="preset-btn py-2.5 px-2 rounded-xl text-sm font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:border-emeraldDeep">
+            ₹1,000
+          </button>
+          <button type="button" onclick="updateShare(2000)" data-preset="2000" class="preset-btn py-2.5 px-2 rounded-xl text-sm font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:border-emeraldDeep">
+            ₹2,000
+          </button>
+          <button type="button" onclick="updateShare(5000)" data-preset="5000" class="preset-btn py-2.5 px-2 rounded-xl text-sm font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:border-emeraldDeep">
+            ₹5,000
+          </button>
+        </div>
+      </div>
+
+      <!-- Slider + Custom Input -->
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <label for="custom-share-input" class="text-sm font-semibold text-slate-700" data-i18n="calcCustomLabel">Or Enter Custom Share (₹):</label>
+          <div class="relative w-36">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">₹</span>
+            <input
+              id="custom-share-input"
+              type="number"
+              min="500"
+              step="500"
+              value="500"
+              oninput="handleCustomInput(this.value)"
+              class="w-full pl-7 pr-3 py-2 rounded-xl border border-slate-300 bg-white text-right font-bold text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-emeraldDeep focus:border-emeraldDeep"
+            />
+          </div>
+        </div>
+        <input
+          id="share-slider"
+          type="range"
+          min="500"
+          max="25000"
+          step="500"
+          value="500"
+          oninput="updateShare(this.value)"
+          class="w-full accent-emerald-700 cursor-pointer h-2 bg-slate-200 rounded-lg"
+        />
+        <div class="flex justify-between text-[11px] font-medium text-slate-400">
+          <span>₹500</span>
+          <span>₹10,000</span>
+          <span>₹25,000</span>
+        </div>
+      </div>
+
+      <!-- Results Output Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Monthly Share -->
+        <div class="rounded-2xl p-4 bg-slate-50 border border-slate-200/80">
+          <span class="block text-xs font-medium text-slate-500" data-i18n="resMonthlyLabel">Your Monthly Share</span>
+          <span id="res-monthly" class="block text-2xl font-extrabold text-slate-900 mt-1">₹500</span>
+          <span class="block text-[11px] text-slate-400 mt-0.5" data-i18n="resMonthlySub">Paid every 15th (Jan–Dec 2027)</span>
+        </div>
+
+        <!-- 12-Month Total Principal -->
+        <div class="rounded-2xl p-4 bg-emerald-50/80 border border-emerald-200">
+          <span class="block text-xs font-semibold text-emerald-800" data-i18n="resPrincipalLabel">12-Month Total Principal</span>
+          <span id="res-principal" class="block text-2xl font-extrabold text-emeraldDeep mt-1">₹6,000</span>
+          <span class="block text-[11px] text-emerald-700 mt-0.5" data-i18n="resPrincipalSub">100% returned + profit on 15 Jan 2028</span>
+        </div>
+
+        <!-- Max Loan Eligibility -->
+        <div class="rounded-2xl p-4 bg-amber-50/80 border border-amber-200">
+          <span class="block text-xs font-semibold text-amber-900" data-i18n="resLoanLabel">Max Loan Eligibility (12×)</span>
+          <span id="res-loan" class="block text-2xl font-extrabold text-amberWarm mt-1">₹6,000</span>
+          <span class="block text-[11px] text-amber-800 mt-0.5" data-i18n="resLoanSub">First-Come, First-Served (with approval)</span>
+        </div>
+
+        <!-- Monthly Interest if Borrowed -->
+        <div class="rounded-2xl p-4 bg-slate-50 border border-slate-200/80">
+          <span class="block text-xs font-medium text-slate-500" data-i18n="resInterestLabel">Monthly Interest on Max Loan (5%)</span>
+          <span id="res-interest" class="block text-2xl font-extrabold text-slate-900 mt-1">₹300<span class="text-xs font-semibold text-slate-500">/mo</span></span>
+          <span class="block text-[11px] text-slate-400 mt-0.5" data-i18n="resInterestSub">Flat 5% per 15th-to-15th cycle</span>
+        </div>
+      </div>
+
+      <!-- Profit Disclaimer Note -->
+      <div class="flex items-start gap-2.5 bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 text-xs text-amber-950 leading-relaxed">
+        <svg class="w-4 h-4 text-amberWarm shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p data-i18n="calcNote">
+          <strong>Profit Note:</strong> Your final year-end profit bonus depends on the total loan interest earned across the entire group throughout the year, distributed proportionally by share after deducting a 1% management fee.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Key Rules at a Glance -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900" data-i18n="rulesHeading">Key Rules at a Glance</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="rulesSub">Clear guidelines to keep the fund fair and disciplined for everyone</p>
+      </div>
+
+      <div class="space-y-3" id="rules-container">
+        <!-- Rule 1 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="rule1Title">Due Date & Payment Proof</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="rule1Desc">
+              Monthly installment is due on or before the <strong>15th of every month</strong> (12 installments: 15 Jan 2027 to 15 Dec 2027). Sharing the payment screenshot in the WhatsApp group is mandatory.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amberWarm flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="rule2Title">Late Payment Fee</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="rule2Desc">
+              Payments made after the 15th attract a penalty of <strong>₹50 per share</strong> (1 share = ₹500 unit; e.g., a ₹1,000 member has 2 shares = ₹100 late fee).
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="rule3Title">Consecutive Missed Payments</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="rule3Desc">
+              Missing <strong>2 consecutive monthly payments</strong> leads to automatic discontinuation from the cycle to protect active members' returns.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 4 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="rule4Title">Mid-Cycle Early Exit</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="rule4Desc">
+              If a member chooses to exit before 15 Jan 2028, only the <strong>deposited principal amount</strong> is refunded—no interest profit will be paid.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 5 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="rule5Title">Loan Interest & Dec Collection</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="rule5Desc">
+              Flat <strong>5% monthly interest</strong> is calculated strictly on a <strong>15th-to-15th cycle</strong> regardless of the mid-month withdrawal date. Funds collected on 15 Dec 2027 are also available for loans.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Ready to Join? Call-to-Action -->
+    <section id="join" class="scroll-mt-20 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white p-6 sm:p-8 shadow-lg space-y-5">
+      <div class="space-y-1.5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-400" data-i18n="joinTag">Enroll Before 15 Jan 2027</span>
+        <h2 class="text-2xl font-extrabold" data-i18n="joinHeading">Ready to Join?</h2>
+        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="joinSub">
+          Enter your name and desired monthly share below to send your joining request directly to Pratik on WhatsApp.
+        </p>
+      </div>
+
+      <form onsubmit="sendWhatsAppRequest(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="member-name" class="block text-xs font-semibold text-slate-300 mb-1.5" data-i18n="joinNameLabel">Your Full Name</label>
+            <input
+              id="member-name"
+              type="text"
+              required
+              placeholder="e.g., Rahul Sharma"
+              class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent"
+            />
+          </div>
+
+          <div>
+            <label for="member-share" class="block text-xs font-semibold text-slate-300 mb-1.5" data-i18n="joinShareLabel">Desired Monthly Share (₹500+)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-300 font-bold text-sm">₹</span>
+              <input
+                id="member-share"
+                type="number"
+                min="500"
+                step="500"
+                value="1000"
+                required
+                class="w-full pl-8 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button
+            type="submit"
+            class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg transition active:scale-[0.98]"
+          >
+            <!-- WhatsApp SVG Icon -->
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span data-i18n="joinBtn">Send Request on WhatsApp</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="copyJoinMessage()"
+            class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm px-4 py-3.5 rounded-xl transition active:scale-[0.98]"
+            data-i18n="copyBtn"
+          >
+            Copy Message
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6 px-4 text-center">
+    <p class="text-xs sm:text-sm font-semibold text-slate-700" data-i18n="footerMain">
+      Managed by Pratik Kedare • Buddies Group Fund 2027–28
+    </p>
+    <p class="text-[11px] text-slate-400 mt-1" data-i18n="footerSub">
+      Cycle Duration: 15 January 2027 – 15 January 2028
+    </p>
+  </footer>
+
+  <!-- Interactive Logic & Bilingual Content -->
+  <script>
+    // Bilingual Dictionary (English & Marathi)
+    const translations = {
+      en: {
+        navTitle: "Buddies Group Fund",
+        navSub: "2027–28 Cycle",
+        heroBadge: "15 Jan 2027 to 15 Jan 2028 • 12 Months",
+        heroTitle: "Buddies Group Fund",
+        heroTagline: "Save Monthly • Borrow Easily • Earn Together",
+        heroDesc: "A trusted, transparent group savings and quick-loan pool. Contribute a fixed amount every month, access emergency loans when needed, and share the earned interest profit at year-end.",
+        heroCtaCalc: "Calculate Your Returns",
+        heroCtaJoin: "Join 2027–28 Cycle",
+        stepsHeading: "How It Works in 4 Easy Steps",
+        stepsSub: "Simple, transparent process from start to payout",
+        step1Badge: "Min ₹500/mo",
+        step1Title: "Choose Your Monthly Share",
+        step1Desc: "Start from ₹500/month (or multiples like ₹1,000, ₹2,000, ₹5,000). Your chosen share stays fixed for all 12 months (Jan 2027 – Dec 2027).",
+        step2Badge: "15th Every Month",
+        step2Title: "Pay by the 15th",
+        step2Desc: "Transfer your monthly share on or before the 15th of each month and share the payment confirmation screenshot in our WhatsApp group.",
+        step3Badge: "Up to 12× Share",
+        step3Title: "Access Instant Loans",
+        step3Desc: "Borrow up to 12× your monthly share (First-Come, First-Served, subject to timely payment record & admin approval) at a flat 5% monthly interest (15th-to-15th cycle).",
+        step4Badge: "15 Jan 2028",
+        step4Title: "Get Principal + Profit",
+        step4Desc: "On 15 Jan 2028, receive your full 12-month principal back plus your share-based profit from the collected loan interest (after a 1% admin fee).",
+        calcTag: "Interactive Calculator",
+        calcHeading: "Savings & Loan Estimator",
+        calcMultiples: "Multiples of ₹500",
+        calcPresetLabel: "Quick Select Monthly Share",
+        calcCustomLabel: "Or Enter Custom Share (₹):",
+        resMonthlyLabel: "Your Monthly Share",
+        resMonthlySub: "Paid every 15th (Jan–Dec 2027)",
+        resPrincipalLabel: "12-Month Total Principal",
+        resPrincipalSub: "100% returned + profit on 15 Jan 2028",
+        resLoanLabel: "Max Loan Eligibility (12×)",
+        resLoanSub: "First-Come, First-Served (with approval)",
+        resInterestLabel: "Monthly Interest on Max Loan (5%)",
+        resInterestSub: "Flat 5% per 15th-to-15th cycle",
+        calcNote: "<strong>Profit Note:</strong> Your final year-end profit bonus depends on the total loan interest earned across the entire group throughout the year, distributed proportionally by share after deducting a 1% management fee.",
+        rulesHeading: "Key Rules at a Glance",
+        rulesSub: "Clear guidelines to keep the fund fair and disciplined for everyone",
+        rule1Title: "Due Date & Payment Proof",
+        rule1Desc: "Monthly installment is due on or before the <strong>15th of every month</strong> (12 installments: 15 Jan 2027 to 15 Dec 2027). Sharing the payment screenshot in the WhatsApp group is mandatory.",
+        rule2Title: "Late Payment Fee",
+        rule2Desc: "Payments made after the 15th attract a penalty of <strong>₹50 per share</strong> (1 share = ₹500 unit; e.g., a ₹1,000 member has 2 shares = ₹100 late fee).",
+        rule3Title: "Consecutive Missed Payments",
+        rule3Desc: "Missing <strong>2 consecutive monthly payments</strong> leads to automatic discontinuation from the cycle to protect active members' returns.",
+        rule4Title: "Mid-Cycle Early Exit",
+        rule4Desc: "If a member chooses to exit before 15 Jan 2028, only the <strong>deposited principal amount</strong> is refunded—no interest profit will be paid.",
+        rule5Title: "Loan Interest & Dec Collection",
+        rule5Desc: "Flat <strong>5% monthly interest</strong> is calculated strictly on a <strong>15th-to-15th cycle</strong> regardless of the mid-month withdrawal date. Funds collected on 15 Dec 2027 are also available for loans.",
+        joinTag: "Enroll Before 15 Jan 2027",
+        joinHeading: "Ready to Join?",
+        joinSub: "Enter your name and desired monthly share below to send your joining request directly to Pratik on WhatsApp.",
+        joinNameLabel: "Your Full Name",
+        joinShareLabel: "Desired Monthly Share (₹500+)",
+        joinBtn: "Send Request on WhatsApp",
+        copyBtn: "Copy Message",
+        footerMain: "Managed by Pratik Kedare • Buddies Group Fund 2027–28",
+        footerSub: "Cycle Duration: 15 January 2027 – 15 January 2028",
+        toastCopied: "WhatsApp message copied to clipboard!",
+        toastMinShare: "Minimum monthly share is ₹500.",
+        toastEnterName: "Please enter your name first."
+      },
+      mr: {
+        navTitle: "बडीज ग्रुप फंड",
+        navSub: "२०२७–२८ आवर्तन",
+        heroBadge: "१५ जानेवारी २०२७ ते १५ जानेवारी २०२८ • १२ महिने",
+        heroTitle: "बडीज ग्रुप फंड (Buddies Group Fund)",
+        heroTagline: "मासिक बचत • झटपट कर्ज • एकत्र नफा",
+        heroDesc: "विश्वासार्ह आणि पारदर्शक समूह बचत व कर्ज योजना. दरमहा ठराविक रक्कम जमा करा, गरजेच्या वेळी सहज कर्ज मिळवा आणि वर्षअखेरीस जमा झालेल्या व्याजातून नफा मिळवा.",
+        heroCtaCalc: "तुमचा परतावा तपासा",
+        heroCtaJoin: "२०२७–२८ मध्ये सहभागी व्हा",
+        stepsHeading: "४ सोप्या टप्प्यांत कार्यपद्धती",
+        stepsSub: "सुरुवातीपासून अंतिम परताव्यापर्यंत सोपी आणि पारदर्शक प्रक्रिया",
+        step1Badge: "किमान ₹५००/महिना",
+        step1Title: "१. तुमचा मासिक हिस्सा निवडा",
+        step1Desc: "किमान ₹५००/महिना (किंवा ₹१,०००, ₹२,०००, ₹५,००० या पटीत) सुरुवात करा. निवडलेला मासिक हिस्सा सर्व १२ महिने (जानेवारी २०२७ – डिसेंबर २०२७) कायम राहील.",
+        step2Badge: "दरमहा १५ तारीख",
+        step2Title: "२. १५ तारखेपूर्वी हप्ता भरा",
+        step2Desc: "दरमहा १५ तारखेला किंवा त्यापूर्वी तुमचा मासिक हिस्सा जमा करा आणि पेमेंटचा स्क्रीनशॉट आपल्या व्हॉट्सअ‍ॅप ग्रुपवर शेअर करा.",
+        step3Badge: "हिश्श्याच्या १२ पट कर्ज",
+        step3Title: "३. गरजेनुसार झटपट कर्ज मिळवा",
+        step3Desc: "तुमच्या मासिक हिश्श्याच्या १२ पट रकमेपर्यंत कर्ज मिळवा (प्रथम येणाऱ्यास प्राधान्य, नियमित हप्ता व अ‍ॅडमिन मंजुरीनुसार) — दरमहा फक्त ५% सरळ व्याज (१५ ते १५ तारीख चक्र).",
+        step4Badge: "१५ जानेवारी २०२८",
+        step4Title: "४. मुद्दल + नफा परत मिळवा",
+        step4Desc: "१५ जानेवारी २०२८ रोजी तुमची १२ महिन्यांची पूर्ण मुद्दल आणि वर्षभरात जमा झालेल्या कर्ज व्याजातील तुमचा नफ्याचा वाटा (१% व्यवस्थापन शुल्क वजा जाता) परत मिळवा.",
+        calcTag: "इंटरअ‍ॅक्टिव्ह कॅल्क्युलेटर",
+        calcHeading: "बचत आणि कर्ज अंदाजक",
+        calcMultiples: "₹५०० च्या पटीत",
+        calcPresetLabel: "मासिक हिस्सा निवडा",
+        calcCustomLabel: "किंवा स्वतःची रक्कम टाका (₹):",
+        resMonthlyLabel: "तुमचा मासिक हिस्सा",
+        resMonthlySub: "दरमहा १५ तारखेला (जाने–डिसें २०२७)",
+        resPrincipalLabel: "१२ महिन्यांची एकूण मुद्दल",
+        resPrincipalSub: "१५ जानेवारी २०२८ रोजी १००% परत + नफा",
+        resLoanLabel: "कमाल कर्ज पात्रता (१२×)",
+        resLoanSub: "प्रथम येणाऱ्यास प्राधान्य (मंजुरीनुसार)",
+        resInterestLabel: "कमाल कर्जावरील मासिक व्याज (५%)",
+        resInterestSub: "१५ ते १५ तारखेच्या चक्रानुसार ५% व्याज",
+        calcNote: "<strong>नफ्याबाबत टीप:</strong> वर्षअखेरीस मिळणारा अंतिम नफा संपूर्ण वर्षभरात समूहातील सर्व कर्जांमधून जमा झालेल्या एकूण व्याजावर अवलंबून असेल आणि १% व्यवस्थापन शुल्क वजा करून हिश्श्यानुसार वाटला जाईल.",
+        rulesHeading: "महत्त्वाचे नियम एका दृष्टिक्षेपात",
+        rulesSub: "सर्वांसाठी शिस्तबद्ध आणि न्याय्य व्यवहार राखण्यासाठी स्पष्ट नियम",
+        rule1Title: "अंतिम तारीख आणि पेमेंट पुरावा",
+        rule1Desc: "मासिक हप्ता दरमहा <strong>१५ तारखेला किंवा त्यापूर्वी</strong> भरणे आवश्यक आहे (एकूण १२ हप्ते: १५ जानेवारी २०२७ ते १५ डिसेंबर २०२७). व्हॉट्सअ‍ॅप ग्रुपवर पेमेंट स्क्रीनशॉट टाकणे बंधनकारक आहे.",
+        rule2Title: "विलंब शुल्क (Late Fee)",
+        rule2Desc: "१५ तारखेनंतर हप्ता भरल्यास <strong>प्रति हिस्सा ₹५० दंड</strong> आकारला जाईल (१ हिस्सा = ₹५००; उदा. ₹१,००० च्या सदस्याचे २ हिस्से = ₹१०० विलंब शुल्क).",
+        rule3Title: "सलग २ हप्ते चुकवल्यास",
+        rule3Desc: "कोणत्याही सदस्याने <strong>सलग २ महिन्यांचे हप्ते चुकवल्यास</strong> त्यांचे सदस्यत्व आपोआप रद्द केले जाईल.",
+        rule4Title: "मुदतपूर्व बाहेर पडल्यास (Mid-Cycle Exit)",
+        rule4Desc: "१५ जानेवारी २०२८ पूर्वी कोणी सदस्यत्व सोडल्यास, केवळ <strong>जमा केलेली मुद्दल रक्कम</strong> परत दिली जाईल—कोणताही व्याज नफा मिळणार नाही.",
+        rule5Title: "कर्ज व्याज आणि डिसेंबर संकलन",
+        rule5Desc: "कर्ज कोणत्याही तारखेला घेतले तरी दरमहा <strong>५% व्याज १५ ते १५ तारखेच्या चक्रानुसार</strong> आकारले जाईल. तसेच १५ डिसेंबर २०२७ रोजी जमा होणारी रक्कमही कर्जासाठी उपलब्ध असेल.",
+        joinTag: "१५ जानेवारी २०२७ पूर्वी नोंदणी करा",
+        joinHeading: "सहभागी होण्यास तयार आहात?",
+        joinSub: "तुमचे नाव आणि इच्छित मासिक हिस्सा खाली भरा आणि थेट प्रतीक यांना व्हॉट्सअ‍ॅपवर विनंती पाठवा.",
+        joinNameLabel: "तुमचे पूर्ण नाव",
+        joinShareLabel: "इच्छित मासिक हिस्सा (₹५००+)",
+        joinBtn: "व्हॉट्सअ‍ॅपवर विनंती पाठवा",
+        copyBtn: "मेसेज कॉपी करा",
+        footerMain: "व्यवस्थापक: प्रतीक केदारे • बडीज ग्रुप फंड २०२७–२८",
+        footerSub: "कालावधी: १५ जानेवारी २०२७ – १५ जानेवारी २०२८",
+        toastCopied: "व्हॉट्सअ‍ॅप मेसेज कॉपी झाला आहे!",
+        toastMinShare: "किमान मासिक हिस्सा ₹५०० असणे आवश्यक आहे.",
+        toastEnterName: "कृपया प्रथम तुमचे नाव टाका."
+      }
+    };
+
+    let currentLang = 'en';
+
+    // Format numbers in Indian Rupee standard (e.g., ₹1,00,000)
+    function formatINR(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN');
+    }
+
+    // Show clean toast message instead of browser alert()
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Switch UI language between English ('en') and Marathi ('mr')
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang];
+
+      // Toggle button active states
+      const btnEn = document.getElementById('btn-en');
+      const btnMr = document.getElementById('btn-mr');
+
+      if (lang === 'en') {
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emeraldDeep text-white shadow-sm';
+        btnMr.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+      } else {
+        btnMr.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emeraldDeep text-white shadow-sm';
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+      }
+
+      // Update all elements with data-i18n attribute
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Re-render estimator outputs so suffixes (/mo vs /महिना) stay synced
+      const currentShare = parseInt(document.getElementById('custom-share-input').value, 10) || 500;
+      renderCalculations(currentShare);
+    }
+
+    // Update estimator via preset buttons or slider
+    function updateShare(val) {
+      let share = parseInt(val, 10);
+      if (isNaN(share) || share < 500) share = 500;
+
+      document.getElementById('custom-share-input').value = share;
+      document.getElementById('share-slider').value = Math.min(share, 25000);
+      document.getElementById('member-share').value = share;
+
+      highlightPreset(share);
+      renderCalculations(share);
+    }
+
+    // Handle manual typing in custom share input
+    function handleCustomInput(val) {
+      let share = parseInt(val, 10);
+      if (isNaN(share) || share < 0) share = 0;
+
+      const effectiveShare = share >= 500 ? share : 500;
+      document.getElementById('share-slider').value = Math.min(effectiveShare, 25000);
+      if (share >= 500) {
+        document.getElementById('member-share').value = share;
+      }
+
+      highlightPreset(share);
+      renderCalculations(effectiveShare);
+    }
+
+    // Highlight matching quick-select button
+    function highlightPreset(share) {
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        const presetVal = parseInt(btn.getAttribute('data-preset'), 10);
+        if (presetVal === share) {
+          btn.className = 'preset-btn py-2.5 px-2 rounded-xl text-sm font-bold border transition bg-emeraldDeep text-white border-emeraldDeep shadow-sm';
+        } else {
+          btn.className = 'preset-btn py-2.5 px-2 rounded-xl text-sm font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:border-emeraldDeep';
+        }
+      });
+    }
+
+    // Compute and display principal, loan eligibility, and monthly interest
+    function renderCalculations(share) {
+      const principal = share * 12;
+      const maxLoan = share * 12;
+      const monthlyInterest = Math.round(maxLoan * 0.05);
+      const perMoLabel = currentLang === 'mr' ? '/महिना' : '/mo';
+
+      document.getElementById('res-monthly').textContent = formatINR(share);
+      document.getElementById('res-principal').textContent = formatINR(principal);
+      document.getElementById('res-loan').textContent = formatINR(maxLoan);
+      document.getElementById('res-interest').innerHTML = `${formatINR(monthlyInterest)}<span class="text-xs font-semibold text-slate-500">${perMoLabel}</span>`;
+    }
+
+    // Build pre-filled WhatsApp message
+    function buildWhatsAppText() {
+      const nameInput = document.getElementById('member-name').value.trim();
+      const shareInput = parseInt(document.getElementById('member-share').value, 10);
+
+      if (!nameInput) {
+        showToast(translations[currentLang].toastEnterName);
+        document.getElementById('member-name').focus();
+        return null;
+      }
+      if (isNaN(shareInput) || shareInput < 500) {
+        showToast(translations[currentLang].toastMinShare);
+        document.getElementById('member-share').focus();
+        return null;
+      }
+
+      const formattedShare = formatINR(shareInput);
+      return `Hi Pratik, I'd like to join Buddies Group Fund 2027–28 (15 Jan 2027 – 15 Jan 2028) with a monthly share of ${formattedShare}.\n\nName: ${nameInput}\nMonthly Share: ${formattedShare}`;
+    }
+
+    // Copy message safely using execCommand fallback
+    function copyToClipboard(text) {
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = text;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.opacity = '0';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(translations[currentLang].toastCopied);
+      } catch (err) {
+        showToast(translations[currentLang].toastCopied);
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    // Copy join request button handler
+    function copyJoinMessage() {
+      const text = buildWhatsAppText();
+      if (text) {
+        copyToClipboard(text);
+      }
+    }
+
+    // Open WhatsApp with pre-filled message & copy to clipboard as backup
+    function sendWhatsAppRequest(event) {
+      event.preventDefault();
+      const text = buildWhatsAppText();
+      if (!text) return;
+
+      copyToClipboard(text);
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Initialize default state on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateShare(1000);
+    });
+  </script>
+</body>
+</html>
